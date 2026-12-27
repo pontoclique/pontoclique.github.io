@@ -207,7 +207,7 @@ function render() {
       setHTML($('pr-itens'), [...a, ...x.filter(done)].map(i => linha(i, false)).join(''));
     } else setHTML($('projs'), list('projetos').sort((a, b) => FASES.indexOf(a.fase) - FASES.indexOf(b.fase) || a.nome.localeCompare(b.nome)).map(p => {
       const x = its.filter(i => i.projeto === p.id), a = x.filter(i => !done(i));
-      return `<button class="pj" data-id="${esc(p.id)}" data-open><strong>${esc(p.nome)}</strong><span><span class="tr" aria-hidden="true">${[...x].sort((m, k) => done(k) - done(m)).slice(0, 40).map(i => `<i class="${done(i) ? 'd' : ''}"></i>`).join('')}</span>${p.fase !== 'Andando' ? esc(p.fase) + '. ' : ''}${a.length ? `${faltam(a.length)}. Próxima: ${esc(a[0].titulo)}` : x.length ? 'Tudo pronto' : 'Sem tarefas ainda'}</span></button>`;
+      return `<div class="pw"><button class="pj" data-id="${esc(p.id)}" data-open><strong>${esc(p.nome)}</strong><span><span class="tr" aria-hidden="true">${[...x].sort((m, k) => done(k) - done(m)).slice(0, 40).map(i => `<i class="${done(i) ? 'd' : ''}"></i>`).join('')}</span>${p.fase !== 'Andando' ? esc(p.fase) + '. ' : ''}${a.length ? `${faltam(a.length)}. Próxima: ${esc(a[0].titulo)}` : x.length ? 'Tudo pronto' : 'Sem tarefas ainda'}</span></button><button class="lx" data-lixo="${esc(p.id)}" aria-label="Excluir ${esc(p.nome)}" title="Excluir projeto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></div>`;
     }).join('') || '<p class="none">Nenhum projeto ainda. Crie o primeiro: um cliente, um conteúdo ou algo da própria PontoClique.</p>');
   }
   if (aba === 'ideias') setHTML($('ideias'), list('ideias').sort((a, b) => b.criado - a.criado).map(i => {
@@ -245,7 +245,7 @@ $('ideias').addEventListener('click', async e => {
   else if (t.closest('[data-falar]')) falar('ideias', id, i.titulo);
   else if (t.closest('[data-open]')) editar('ideias', id);
 });
-$('projs').addEventListener('click', e => { const id = e.target.closest('.pj')?.dataset.id; if (id) location.hash = 'projeto-' + id; });
+$('projs').addEventListener('click', e => { const lx = e.target.closest('[data-lixo]'); if (lx) return excluirProjeto(lx.dataset.lixo); const id = e.target.closest('.pj')?.dataset.id; if (id) location.hash = 'projeto-' + id; });
 $('pr-volta').addEventListener('click', () => location.hash = 'projetos');
 $('pr-novo').addEventListener('click', () => editar('projetos', null));
 $('pr-edit').addEventListener('click', () => editar('projetos', proj));
