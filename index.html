@@ -3,375 +3,70 @@
 <head>
 <meta charset="utf-8">
 <title>PontoClique</title>
-<meta name="claude:search" content="Site da PontoClique, que cuida do digital de negócios e profissionais em Conselheiro Lafaiete-MG. Página em vermelho e preto com um campo de pontos que muda de forma a cada clique, exemplos de perguntas que viram vídeo e um formulário que monta a mensagem de contato.">
-<meta name="description" content="A PontoClique toma conta do digital: estratégia, roteiro, calendário e números. Conselheiro Lafaiete-MG.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="PontoClique">
-<meta property="og:description" content="A gente toma conta do digital.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#E10600">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23E10600'/%3E%3Cpath d='M36 24v48l12-11 8 18 10-4-8-18h17z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
-<style>
-:root{color-scheme:light;--red:#E10600;--black:#000;--white:#fff;--pad:clamp(20px,4.5vw,72px);
-  --display:"Anybody","Arial Black",Impact,sans-serif;--ease:cubic-bezier(.2,.9,.2,1)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--red);color:var(--black);font:400 17px/1.55 "Schibsted Grotesk",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
-a{color:inherit}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-h2{font:900 clamp(34px,5.6vw,84px)/.98 var(--display);font-stretch:118%;letter-spacing:-.02em;text-wrap:balance}
-
-/* topo + abertura */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;background:var(--red);overflow:hidden}
-.top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--pad)}
-.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 22px/1 var(--display);font-stretch:112%;letter-spacing:-.02em}
-.logo svg{flex:none;width:36px;height:36px;transition:transform .35s var(--ease)}
-.logo:hover svg{transform:scale(.84)}
-.top nav{display:flex;gap:clamp(14px,2.4vw,34px);font-weight:700}
-.top nav a{text-decoration:none;padding:12px 0;color:var(--white)}
-.top nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-#field{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-#hit{position:absolute;z-index:2;border:0;background:none;padding:0;border-radius:50%}
-.hero-copy{position:relative;z-index:2;margin-top:auto;padding:0 var(--pad) clamp(28px,4vw,56px);pointer-events:none}
-h1{font:900 clamp(46px,6.9vw,134px)/.92 var(--display);letter-spacing:-.03em}
-h1 span{display:block;white-space:nowrap;width:max-content;transform-origin:left;font-stretch:115%}
-h1.press span{animation:press .75s var(--ease)}
-h1.press span:nth-child(2){animation-delay:.05s}h1.press span:nth-child(3){animation-delay:.1s}
-@keyframes press{0%{font-stretch:115%}28%{font-stretch:62%}100%{font-stretch:115%}}
-.now{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;margin-top:26px;color:var(--white);font-size:clamp(17px,1.5vw,21px)}
-.now b{font-weight:700}
-#say{max-width:46ch;min-height:1.55em}
-
-/* o ponto cresce */
-.grow{height:260vh;position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--red);
-  background-image:radial-gradient(circle,#000 0 5px,transparent 5.6px);background-size:56px 56px;background-position:calc(50% + 28px) calc(50% + 28px)}
-.stage p{font:900 clamp(34px,6vw,104px)/1.1 var(--display);font-stretch:112%;letter-spacing:-.025em}
-.stage .a{position:absolute;left:var(--pad);top:clamp(28px,8vh,90px);right:var(--pad)}.stage .a p{max-width:12em}
-.stage .a span{background:var(--red);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.04em .16em .08em 0}
-.stage .b{position:absolute;inset:0;display:grid;place-items:center;background:#000;color:#fff;padding:var(--pad);clip-path:circle(var(--r,5px) at 50% 50%)}
-.stage .b p{max-width:12.5em;text-align:center;opacity:var(--o,0)}
-
-/* perguntas */
-.ask{background:var(--white);padding:clamp(72px,10vw,150px) var(--pad)}
-.ask .lead{max-width:56ch;margin-top:22px;font-size:19px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:40px 0 0}
-.chips button{min-height:48px;padding:0 22px;border:2px solid #000;border-radius:99px;background:none;font-weight:700;transition:background .2s,color .2s}
-.chips button:hover{background:#000;color:#fff}
-.chips [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.card{position:relative;margin-top:26px;background:#000;color:#fff;min-height:clamp(340px,40vw,540px);overflow:hidden;display:grid;border-radius:0 0 clamp(80px,14vw,220px) 0}
-.card>div{grid-area:1/1;padding:clamp(24px,4vw,60px);padding-right:clamp(24px,9vw,140px);display:flex;flex-direction:column;justify-content:space-between;gap:34px}
-.card .in{background:var(--red);animation:open .7s var(--ease) both}
-.card.alt .in{background:#000}.card.alt{background:var(--red)}
-@keyframes open{from{clip-path:circle(0 at var(--x,12%) var(--y,90%))}to{clip-path:circle(150% at var(--x,12%) var(--y,90%))}}
-.q{font:900 clamp(32px,5.8vw,92px)/.98 var(--display);font-stretch:108%;letter-spacing:-.025em;text-wrap:balance}
-.how{max-width:50ch;font-size:18px}
-.next{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
-.btn{min-height:56px;padding:0 30px;border:0;border-radius:99px;background:#000;color:#fff;font-weight:700;font-size:18px;transition:transform .2s var(--ease),background .2s}
-.btn:hover{background:var(--red)}.btn:active{transform:scale(.94)}
-.small{font-size:15px}
-
-/* o que fazemos */
-.do{background:#000;color:#fff;padding:clamp(72px,10vw,150px) var(--pad)}
-.do ul{margin-top:clamp(36px,5vw,72px);display:grid;gap:clamp(30px,3.6vw,54px)}
-.do li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px clamp(20px,5vw,80px);align-items:end}
-.do h3{font:900 clamp(32px,6vw,96px)/.92 var(--display);font-stretch:75%;letter-spacing:-.02em;transition:font-stretch .5s var(--ease),color .2s}
-.do li:hover h3{font-stretch:112%;color:#ff2b20}
-.do li p{max-width:44ch;color:#e6e6e6;padding-bottom:.35em}
-
-/* dez pontos */
-.ten{background:var(--red);padding:clamp(72px,10vw,150px) var(--pad)}
-.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(8px,1.2vw,20px);margin:clamp(36px,5vw,70px) 0 34px}
-.dots button{aspect-ratio:1;border:0;border-radius:50%;background:#000;padding:0;transition:transform .45s var(--ease)}
-.dots button.w{background:#fff}
-.dots button:hover{transform:scale(.88)}
-.dots [aria-pressed=true]{transform:scale(.62)}
-.post{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px clamp(20px,5vw,80px);color:#fff;min-height:7em}
-.post strong{font:900 clamp(24px,3vw,44px)/1.05 var(--display);font-stretch:108%;color:#fff}
-.post p{max-width:46ch}
-
-/* contato */
-.talk{background:#fff;padding:clamp(72px,10vw,150px) var(--pad)}
-.talk form{margin-top:clamp(32px,4vw,60px)}
-.mad{font:700 clamp(23px,3.3vw,48px)/1.65 var(--display);font-stretch:96%;letter-spacing:-.01em;max-width:25em}
-.mad input,.mad select{font:inherit;font-stretch:inherit;border:0;border-bottom:4px solid #000;border-radius:0;background:none;color:var(--red);padding:0 .1em;height:1.45em;max-width:100%;line-height:1.2}
-.mad input::placeholder{color:#767676;opacity:1}
-.mad input:focus,.mad select:focus{outline:0;border-color:var(--red);background:#fff0ef}
-.mad select{cursor:pointer}.mad option{font:16px Arial;color:#000}
-#nome{width:7.5em}#negocio{width:9.5em}#cidade{width:9em}
-.send{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:36px}
-footer{background:#000;color:#fff;padding:clamp(48px,6vw,90px) var(--pad) 30px;overflow:hidden}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px}
-.big{font:900 13.3vw/1.05 var(--display);font-stretch:100%;letter-spacing:-.045em;white-space:nowrap;margin-top:clamp(36px,6vw,90px);color:var(--red)}
-
-.tap{position:fixed;z-index:99;width:26px;height:26px;margin:-13px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;animation:tap .6s var(--ease) forwards}
-@keyframes tap{from{transform:scale(.2)}60%{opacity:1}to{transform:scale(2.6);opacity:0}}
-
-@media(max-width:760px){
-  .top nav a:not(.keep){display:none}
-  .do li,.post{grid-template-columns:minmax(0,1fr)}
-  .dots{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-  h1{font-size:11.3vw}.top{padding-top:16px}.top nav{font-size:15px;white-space:nowrap}.logo{font-size:19px;gap:8px}.pt{display:none}
-  .mad input,.mad select{width:100%!important;display:block}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}
-  .grow{height:auto}.stage{position:static;height:auto}.stage .a,.stage .b{position:static;clip-path:none}
-  .stage .a{padding:80px var(--pad)}.stage .b{min-height:70vh}.stage .b p{opacity:1}
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,900&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
+<canvas id="campo" aria-hidden="true"></canvas>
 
-<header class="hero" id="inicio">
-  <div class="top">
-    <a class="logo" href="#inicio" aria-label="PontoClique, início">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/><path d="M36 24v48l12-11 8 18 10-4-8-18h17z" fill="#fff"/></svg>
-      PontoClique
-    </a>
-    <nav aria-label="Principal">
-      <a href="#perguntas">Ideias de vídeo</a>
-      <a href="#fazemos">O que fazemos</a>
-      <a class="keep" href="#contato">Falar com a gente</a>
-    </nav>
-  </div>
-  <canvas id="field" aria-hidden="true"></canvas>
-  <button id="hit" aria-label="Clique para mudar o desenho dos pontos"></button>
-  <div class="hero-copy">
-    <h1 id="title" aria-label="A gente toma conta do digital."><span aria-hidden="true">A gente</span><span aria-hidden="true">toma conta</span><span aria-hidden="true">do digital.</span></h1>
-    <div class="now"><b>Clique nos pontos</b><p id="say" aria-live="polite">Tudo começa com alguém clicando em você.</p></div>
-  </div>
-</header>
-
-<main>
-<section class="grow" id="grow" aria-label="A ideia">
-  <div class="stage" id="stage">
-    <div class="a"><p><span>Na tela do seu cliente, você é um ponto no meio de muitos.</span></p></div>
-    <div class="b"><p>A gente faz ele clicar no seu.</p></div>
-  </div>
-</section>
-
-<section class="ask" id="perguntas">
-  <h2>O que o seu cliente pergunta vira vídeo</h2>
-  <p class="lead">Quem explica vira referência. A pessoa salva, manda pro amigo e volta na hora de comprar. Escolha um negócio e veja por onde dá pra começar.</p>
-  <div class="chips" id="chips" role="group" aria-label="Tipo de negócio"></div>
-  <div class="card" id="card" aria-live="polite"></div>
-  <div class="next"><button class="btn" id="another">Outra pergunta</button><span class="small">Exemplos nossos. Com você, a lista sai das perguntas reais dos seus clientes.</span></div>
-</section>
-
-<section class="do" id="fazemos">
-  <h2>O que fica com a gente</h2>
-  <ul>
-    <li><h3>Estratégia</h3><p>Pelo que você quer ser lembrado, e por quem. Isso vem antes de gravar qualquer coisa.</p></li>
-    <li><h3>Roteiro</h3><p>Gancho, explicação e final, segundo a segundo. Você chega sabendo o que falar.</p></li>
-    <li><h3>Calendário</h3><p>Cada dia da semana tem um tema. Acabou o “o que eu posto hoje?”.</p></li>
-    <li><h3>Conversa</h3><p>Todo vídeo termina com um convite claro, e o convite leva pro seu WhatsApp.</p></li>
-    <li><h3>Números</h3><p>Um relatório a cada 15 dias, com o que trouxe cliente e o que muda na próxima quinzena.</p></li>
-  </ul>
-</section>
-
-<section class="ten">
-  <h2>De cada 10 posts, 8 ajudam seu cliente a escolher</h2>
-  <div class="dots" id="dots" role="group" aria-label="Dez posts"></div>
-  <div class="post" aria-live="polite"><strong id="pt"></strong><p id="pd"></p></div>
-</section>
-
-<section class="talk" id="contato">
-  <h2>Conta pra gente</h2>
-  <form id="form">
-    <p class="mad">Oi, Luiz e Matheus. Eu sou
-      <input id="nome" aria-label="Seu nome" placeholder="seu nome" autocomplete="given-name" required><span class="pt">,</span> tenho
-      <input id="negocio" aria-label="Seu negócio" placeholder="uma loja de…" required> em
-      <input id="cidade" aria-label="Sua cidade" placeholder="sua cidade" autocomplete="address-level2" required> e quero
-      <select id="quero" aria-label="O que você quer">
-        <option>ser mais conhecido</option><option>vender pelo Instagram</option><option>saber o que postar</option><option>entender meus números</option><option>que cuidem de tudo</option>
-      </select><span class="pt">.</span></p>
-    <div class="send"><button class="btn" id="go">Abrir no WhatsApp</button><span id="ok" role="status"></span></div>
+<div id="login">
+  <form id="fl">
+    <h1>PontoClique</h1>
+    <label id="l-nl" hidden>Seu nome<input id="l-nome" maxlength="60" autocomplete="name"></label>
+    <label>E-mail<input id="l-email" type="email" autocomplete="username" required></label>
+    <label>Senha<input id="l-senha" type="password" autocomplete="current-password" required></label>
+    <button class="btn" id="l-ok">Entrar</button>
+    <button type="button" class="lk" id="l-modo">Criar minha conta</button>
+    <button type="button" class="lk" id="l-reset">Esqueci a senha</button>
+    <p id="l-msg" role="status"></p>
   </form>
-</section>
-</main>
+  <div id="espera" role="status" hidden><h1>Quase lá</h1><p id="e-txt"></p><button type="button" class="btn" id="e-sair">Sair</button></div>
+</div>
 
-<footer>
-  <div class="foot"><span>Luiz e Matheus, Conselheiro Lafaiete-MG</span><a id="team" href="https://claude.ai/artifact/N4VvsLCb72FvZL6FuGLNaD">Painel da equipe</a></div>
-  <div class="big" aria-hidden="true">PontoClique</div>
-</footer>
+<div id="app" hidden>
+  <aside>
+    <div class="marca"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50"/><path d="M36 24v48l12-11 8 18 10-4-8-18h17z"/></svg><span>PontoClique</span></div>
+    <nav id="tabs" aria-label="Abas"></nav>
+    <div class="who"><p id="outro"></p><p id="eu"></p><button class="lk" id="avisar">Avisar no computador</button><button class="lk" id="sair">Sair</button></div>
+  </aside>
+  <main>
+    <p id="msg" role="status" hidden></p>
+    <div id="pedidos"></div>
 
-<script>
-{
-/* ====== CONFIGURE AQUI ======
-   Número com 55 + DDD, só dígitos. Ex.: "5531999999999".
-   Vazio: o botão copia a mensagem. Preenchido: abre o WhatsApp. */
-const WHATSAPP = "5531998179928";
+    <section id="v-conversa" class="v"><ul id="chat" aria-live="polite"></ul>
+      <form id="fm"><p id="ref" hidden><span></span><button type="button" class="lk" id="ref-x">Tirar</button></p>
+        <div class="ln"><textarea id="m-texto" rows="1" maxlength="4000" placeholder="Escreva uma mensagem" aria-label="Mensagem"></textarea><button class="btn">Enviar</button></div></form></section>
 
-const $ = id => document.getElementById(id);
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    <section id="v-pendentes" class="v pad"><h1>Pendentes</h1>
+      <form class="qa" id="fp"><input id="p-texto" maxlength="200" required autocomplete="off" placeholder="O que falta fazer?" aria-label="O que falta fazer"><select id="p-quem" class="s-quem" aria-label="Quem faz"></select><select id="p-proj" class="s-proj" aria-label="Projeto"></select><button class="btn">Adicionar</button></form>
+      <div id="pend"></div></section>
 
-/* ---------- campo de pontos ---------- */
-const shapes = [
-  ['M22 6V84L41 66L53 95L68 89L56 60H82Z', 'Tudo começa com alguém clicando em você.'],
-  ['M20 8L92 50L20 92Z', 'Vídeo que explica, com roteiro pronto antes de gravar.'],
-  ['M8 14H92V70H48L26 92V70H8Z', 'A conversa vai pro seu WhatsApp.'],
-  ['M8 58H30V92H8ZM39 34H61V92H39ZM70 8H92V92H70Z', 'Os números chegam a cada 15 dias.'],
-  ['M50 4C28 4 14 20 14 39C14 64 50 96 50 96C50 96 86 64 86 39C86 20 72 4 50 4ZM50 24A15 15 0 1 1 50 54A15 15 0 1 1 50 24Z', 'Feito em Conselheiro Lafaiete, por quem conhece a cidade.']
-];
-const cv = $('field'), cx = cv.getContext('2d'), hit = $('hit'), hero = $('inicio');
-const G = 40, COUNT = 900;
-const probe = document.createElement('canvas').getContext('2d');
-const clouds = shapes.map(([d]) => {
-  const p = new Path2D(d), pts = [];
-  for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
-    const u = (x + .5) / G * 100, v = (y + .5) / G * 100;
-    if (probe.isPointInPath(p, u, v, 'evenodd')) pts.push([u / 100, v / 100]);
-  }
-  return pts;
-});
-let W = 0, H = 0, box = { x: 0, y: 0, s: 1 }, cur = 0, raf = 0, seen = true;
-const mouse = { x: -9999, y: -9999 };
-const P = Array.from({ length: COUNT }, () => ({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, r: 0, k: .03 + Math.random() * .035 }));
+    <section id="v-projetos" class="v pad"><div id="pr-lista"><div class="hd"><h1>Projetos</h1><button class="btn" id="pr-novo">Novo projeto</button></div><div id="projs"></div></div>
+      <div id="pr-um" hidden><button class="lk" id="pr-volta">Todos os projetos</button><h1 id="pr-nome"></h1><p id="pr-fase"></p><p id="pr-obj" class="pre"></p>
+        <div class="acts"><button class="btn l" id="pr-edit">Editar</button><button class="btn l" id="pr-falar">Falar sobre</button></div>
+        <form class="qa" id="fpp"><input id="pp-texto" maxlength="200" required autocomplete="off" placeholder="O que falta nesse projeto?" aria-label="O que falta nesse projeto"><select id="pp-quem" class="s-quem" aria-label="Quem faz"></select><button class="btn">Adicionar</button></form>
+        <ul id="pr-itens"></ul></div></section>
 
-function aim() {
-  const c = clouds[cur], cell = box.s / G;
-  P.forEach((p, i) => {
-    const [u, v] = c[i % c.length];
-    p.tx = box.x + u * box.s; p.ty = box.y + v * box.s;
-    p.tr = cell * (.2 + .3 * (.35 + .65 * v));      // retícula: pontos crescem pra baixo
-  });
-}
-function size() {
-  const d = Math.min(devicePixelRatio || 1, 2), first = !W;
-  W = hero.clientWidth; H = hero.clientHeight;
-  cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
-  if (W > 760) { const s = Math.min(H * .74, W * .44); box = { s, x: W - s - W * .045, y: Math.max(84, (H - s) * .36) }; }
-  else { const s = Math.min(W * .78, H * .42); box = { s, x: (W - s) / 2, y: 92 }; }
-  Object.assign(hit.style, { left: box.x + 'px', top: box.y + 'px', width: box.s + 'px', height: box.s + 'px' });
-  aim();
-  if (first) P.forEach(p => { p.x = box.x + box.s / 2; p.y = box.y + box.s / 2; p.r = 0; });
-  if (calm) P.forEach(p => { p.x = p.tx; p.y = p.ty; p.r = p.tr; });
-  wake();
-}
-function frame() {
-  raf = 0; cx.clearRect(0, 0, W, H); cx.fillStyle = '#000'; cx.beginPath();
-  let live = 0; const reach = box.s * .17;
-  for (const p of P) {
-    if (!calm) {
-      let ax = (p.tx - p.x) * p.k, ay = (p.ty - p.y) * p.k;
-      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-      if (d < reach && d > 0) { const f = (1 - d / reach) * 3.2; ax += dx / d * f; ay += dy / d * f; }
-      p.vx = (p.vx + ax) * .84; p.vy = (p.vy + ay) * .84;
-      p.x += p.vx; p.y += p.vy; p.r += (p.tr - p.r) * .09;
-      live += Math.abs(p.vx) + Math.abs(p.vy) + Math.abs(p.tr - p.r);
-    }
-    cx.moveTo(p.x + p.r, p.y); cx.arc(p.x, p.y, Math.max(0, p.r), 0, 6.2832);
-  }
-  cx.fill();
-  if (live > 4 && seen) wake();
-}
-function wake() { if (!raf) raf = requestAnimationFrame(frame); }
-function boom(x, y) {
-  cur = (cur + 1) % shapes.length;
-  for (const p of P) {
-    const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1, f = 46 * Math.exp(-d / (box.s * .5)) * (.5 + Math.random());
-    p.vx += dx / d * f; p.vy += dy / d * f;
-  }
-  aim();
-  if (calm) P.forEach(p => { p.x = p.tx; p.y = p.ty; p.r = p.tr; });
-  $('say').textContent = shapes[cur][1];
-  const t = $('title'); t.classList.remove('press'); void t.offsetWidth; t.classList.add('press');
-  wake();
-}
-hit.addEventListener('click', e => {
-  const b = hero.getBoundingClientRect(), key = e.detail === 0;
-  boom(key ? box.x + box.s / 2 : e.clientX - b.left, key ? box.y + box.s / 2 : e.clientY - b.top);
-});
-hero.addEventListener('pointermove', e => { const b = hero.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; wake(); });
-hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; wake(); });
-const heroRO = new ResizeObserver(size); heroRO.observe(hero);
-const heroIO = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }); heroIO.observe(hero);
+    <section id="v-ideias" class="v pad"><h1>Ideias</h1>
+      <form class="qa" id="fi"><input id="i-texto" maxlength="300" required autocomplete="off" placeholder="Teve uma ideia? Joga aqui" aria-label="Nova ideia"><button class="btn">Guardar ideia</button></form>
+      <ul id="ideias"></ul></section>
 
-/* ---------- o ponto cresce com a rolagem ---------- */
-const grow = $('grow'), stage = $('stage');
-function onScroll() {
-  if (calm) return;
-  const r = grow.getBoundingClientRect(), t = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-  const k = Math.min(1, Math.max(0, (t - .12) / .6)), full = Math.hypot(innerWidth, innerHeight) / 2 + 20;
-  stage.style.setProperty('--r', 5 + (full - 5) * k ** 2.6 + 'px');
-  stage.style.setProperty('--o', Math.min(1, Math.max(0, (k - .6) / .25)));
-}
-addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+    <section id="v-agenda" class="v pad"><h1>Agenda</h1>
+      <form class="qa" id="fa"><input id="a-texto" maxlength="200" required autocomplete="off" placeholder="Reunião, gravação, entrega…" aria-label="O que vai acontecer"><input id="a-data" type="date" required aria-label="Dia"><input id="a-hora" type="time" aria-label="Hora"><select id="a-quem" class="s-quem" aria-label="Quem"></select><button class="btn">Marcar</button></form>
+      <div id="agenda"></div></section>
+  </main>
+</div>
 
-/* ---------- perguntas ---------- */
-const biz = {
-  'Loja de roupa': [['Qual tamanho eu peço se não posso provar?', 'Mostre a mesma peça em três corpos diferentes, com a medida na tela.'], ['Essa peça serve pra trabalhar e pra sair?', 'Uma peça, duas combinações, trinta segundos.'], ['Como lavar sem estragar?', 'Pegue a peça que mais volta com problema e ensine a cuidar.']],
-  'Restaurante': [['O que pedir na primeira vez?', 'O dono responde na mesa, com o prato na frente.'], ['Dá pra ir com criança?', 'Mostre o espaço, o cardápio e o horário mais tranquilo.'], ['Esse prato serve quantas pessoas?', 'Monte o prato ao lado de algo que todo mundo conhece.']],
-  'Concessionária': [['Qual das duas motos é pra mim?', 'As duas lado a lado: pra quem é cada uma e quanto custa a diferença.'], ['Consórcio ou financiamento?', 'O custo total de cada um na tela. Quem decide é o cliente.'], ['O que a nova tem que a minha não tem?', 'Mostre na própria moto, item por item.']],
-  'Salão': [['Quanto tempo dura esse procedimento?', 'O resultado no dia, com 15 dias e com 30 dias.'], ['Meu cabelo aguenta descolorir?', 'Mostre o teste de mecha e explique o que você observa.'], ['Que corte combina comigo?', 'Um rosto, três opções e o porquê de cada uma.']],
-  'Oficina': [['Esse barulho é grave?', 'Grave o barulho e diga o que costuma ser. Título pronto.'], ['Preciso trocar agora ou dá pra esperar?', 'A peça gasta ao lado da peça nova.'], ['Por que esse orçamento deu esse valor?', 'Abra um orçamento e explique linha por linha.']]
-};
-let kind = Object.keys(biz)[2], qi = 0;
-const chips = $('chips'), card = $('card');
-chips.innerHTML = Object.keys(biz).map(k => `<button type="button" aria-pressed="${k === kind}">${k}</button>`).join('');
-function ask(e) {
-  const [q, h] = biz[kind][qi], old = card.lastElementChild;
-  if (old) { old.classList.remove('in'); old.style.background = card.classList.contains('alt') ? '#000' : 'var(--red)'; old.setAttribute('aria-hidden', 'true'); while (card.children.length > 1) card.firstElementChild.remove(); }
-  card.classList.toggle('alt');
-  const d = document.createElement('div'); d.className = 'in';
-  d.innerHTML = `<p class="q">${q}</p><p class="how">${h}</p>`;
-  if (e && e.detail) {
-    const b = card.getBoundingClientRect();
-    d.style.setProperty('--x', e.clientX - b.left + 'px'); d.style.setProperty('--y', e.clientY - b.top + 'px');
-  }
-  card.append(d);
-  d.addEventListener('animationend', () => { while (card.firstElementChild !== d && card.contains(d)) card.firstElementChild.remove(); });
-}
-chips.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  kind = b.textContent; qi = 0;
-  chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); ask(e);
-});
-$('another').addEventListener('click', e => { qi = (qi + 1) % biz[kind].length; ask(e); });
-ask();
+<dialog id="dlg" aria-labelledby="dh"><form id="fd"><h2 id="dh"></h2><div id="campos"></div>
+  <div class="acts"><button class="btn">Salvar</button><button type="button" class="btn l" data-x>Cancelar</button><button type="button" class="btn l" data-del>Excluir</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button></button></div>
 
-/* ---------- dez posts ---------- */
-const posts = [
-  ['Comparativo', 'Uma opção contra a outra, sem enrolação e com preço.'], ['Pergunta da semana', 'Alguém perguntou no direct. A resposta vira vídeo.'],
-  ['Quanto custa', 'O valor real, com tudo que entra na conta.'], ['Como funciona', 'O assunto que ninguém explica direito, em 30 segundos.'],
-  ['Novidade', 'O que chegou e pra quem vale a pena.'], ['Erro comum', 'O que as pessoas fazem errado antes de falar com você.'],
-  ['Cliente real', 'Quem comprou, por que escolheu e como ficou.'], ['Primeira vez', 'Tudo que alguém precisa saber antes de começar.'],
-  ['Bastidor', 'O dia a dia de verdade. É aqui que as pessoas conhecem você.', 1], ['Humor', 'Trend tem lugar, sim: como tempero, com informação na legenda.', 1]
-];
-const dots = $('dots');
-dots.innerHTML = posts.map(p => `<button type="button" class="${p[2] ? 'w' : ''}" aria-pressed="false" aria-label="${p[0]}"></button>`).join('');
-function pick(i) {
-  [...dots.children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
-  $('pt').textContent = posts[i][0]; $('pd').textContent = posts[i][1];
-}
-dots.addEventListener('click', e => { const i = [...dots.children].indexOf(e.target); if (i >= 0) pick(i); });
-pick(0);
-
-/* ---------- contato ---------- */
-if (WHATSAPP) $('go').textContent = 'Abrir no WhatsApp';
-$('form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const v = id => $(id).value.trim();
-  const msg = `Oi, Luiz e Matheus. Eu sou ${v('nome')}, tenho ${v('negocio')} em ${v('cidade')} e quero ${v('quero')}.`;
-  if (WHATSAPP) { const a = document.createElement('a'); a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Não abriu? Toque aqui: (31) 99817-9928'; $('ok').replaceChildren(a); a.click(); return; }
-  try { await navigator.clipboard.writeText(msg); $('ok').textContent = 'Mensagem copiada. Cole na conversa com a gente.'; }
-  catch { $('ok').textContent = msg; }
-});
-
-/* ---------- cada clique deixa um ponto ---------- */
-if (!calm) addEventListener('pointerdown', e => {
-  const s = document.createElement('i'); s.className = 'tap'; s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
-  document.body.append(s); s.addEventListener('animationend', () => s.remove());
-});
-}
-</script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module" src="campo.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
