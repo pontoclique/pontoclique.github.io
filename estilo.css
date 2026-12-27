@@ -34,7 +34,7 @@ h2,h3{font-weight:700;letter-spacing:-.01em;line-height:1.2;overflow-wrap:anywhe
 /* moldura */
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);height:100vh;height:100dvh}
 aside{background:#000;border-right:1px solid var(--ln);display:flex;flex-direction:column;padding:22px 14px;overflow:auto}
-.marca{display:flex;align-items:center;gap:11px;padding:0 10px 30px;font-weight:700;font-size:19px;letter-spacing:-.01em}.marca svg{width:34px;height:34px}
+.marca{color:#fff;text-decoration:none;display:flex;align-items:center;gap:11px;padding:0 10px 30px;font-weight:700;font-size:19px;letter-spacing:-.01em}.marca svg{width:34px;height:34px}
 #tabs{display:grid;gap:3px}
 #tabs a{position:relative;color:var(--g);text-decoration:none;font-size:18px;font-weight:500;padding:12px 14px;border-radius:10px;display:flex;align-items:center;transition:color .15s,background .15s,padding .35s var(--ease)}
 #tabs a::before{content:"";position:absolute;left:14px;width:10px;height:10px;border-radius:50%;background:var(--red);transform:scale(0);transition:transform .35s var(--ease)}
@@ -63,9 +63,20 @@ main{overflow:hidden;display:flex;flex-direction:column}
 .qa :focus-visible{outline:none}.qa select:focus-visible,.qa input:not(:first-child):focus-visible,.qa .btn:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 ::placeholder{color:#949494;opacity:1}
 
+/* início: o menu grande, cada linha diz como está aquela parte */
+#v-inicio h1{font-size:clamp(42px,5.6vw,86px)}
+#menu{margin-bottom:40px;border-top:1px solid var(--ln)}
+#menu a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 18px;gap:4px 20px;align-items:center;padding:14px 12px;border-bottom:1px solid var(--ln);color:#fff;text-decoration:none;transition:background .15s,padding .35s var(--ease)}
+#menu a::after{content:"";width:14px;height:14px;border-radius:50%;background:#3d3d3d;transition:background .15s,transform .35s var(--ease)}
+#menu a:has(.f)::after{background:var(--red)}
+#menu strong{font:900 clamp(32px,3.7vw,52px)/1.1 var(--ponto);font-variation-settings:"ROND" 100;letter-spacing:-.03em}
+#menu span{font-size:17px;color:var(--g);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#menu .f{color:#fff;font-weight:700}
+#menu a:hover,#menu a:focus-visible{background:var(--red);padding-left:24px}#menu a:hover span,#menu a:focus-visible span{color:#fff}#menu a:hover::after,#menu a:focus-visible::after{background:#fff;transform:scale(1.3)}
+#menu a:focus-visible{outline-offset:-2px}
+
 /* tarefas */
 .grp{margin-bottom:28px}.grp h2,details summary{font-size:17px;color:var(--g);font-weight:500;margin-bottom:10px}
-#pend ul,#pr-itens,.day ul{background:var(--p);border-radius:16px;overflow:hidden}
+#pend ul,#pr-itens,#ini-itens,.day ul{background:var(--p);border-radius:16px;overflow:hidden}
 .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 16px;padding:15px 20px;align-items:center;transition:background .15s}
 .it:hover{background:#1c1c1c}.it+.it{box-shadow:0 -1px #2a2a2a}
 .dot{width:26px;height:26px;border-radius:50%;border:2px solid #8a8a8a;background:none;padding:0;position:relative;transition:background .15s,border-color .15s,box-shadow .2s}
@@ -140,10 +151,11 @@ dialog form{padding:clamp(20px,4vw,34px)}dialog h2{font-size:26px;margin-bottom:
   .marca{padding:9px 0 9px 16px;background:#000}.marca span{display:none}.marca svg{width:30px;height:30px}
   .who{margin:0;background:#000;display:flex;align-items:center;gap:16px;padding:0 16px 0 12px}#outro{margin-right:auto}#eu,#avisar{display:none}
   main{grid-column:1/-1;grid-row:2}
-  #tabs{grid-column:1/-1;grid-row:3;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:#000;border-top:1px solid var(--ln);padding:0 4px}
-  #tabs a,#tabs a[aria-current]{flex-direction:column;justify-content:flex-end;font-size:clamp(12px,3.5vw,16px);padding:28px 0 11px;background:none;letter-spacing:-.01em}
+  #tabs{grid-column:1/-1;grid-row:3;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:#000;border-top:1px solid var(--ln);padding:0 4px}
+  #tabs a,#tabs a[aria-current]{flex-direction:column;justify-content:flex-end;font-size:clamp(10px,3.1vw,16px);padding:28px 0 11px;background:none;letter-spacing:-.01em}
   #tabs a::before{left:calc(50% - 5px);top:12px;transform:scale(.55);background:#666}#tabs a[aria-current]::before{background:var(--red);transform:scale(1.3)}
   #tabs span{position:absolute;margin:0;top:7px;left:calc(50% + 11px)}#tabs b{font-size:20px}
+  #menu a{grid-template-columns:minmax(0,1fr) 18px;padding:12px 4px}#menu strong{grid-area:1/1}#menu span{grid-area:2/1;min-height:1.5em}#menu a::after{grid-area:1/2/3/3}#menu a:hover,#menu a:focus-visible{padding-left:14px}
   .it{grid-template-columns:auto minmax(0,1fr);padding:14px 16px}.it>.lk{grid-column:2;justify-self:start;padding:2px 0}
   #fm{padding-bottom:12px}#toast{bottom:86px}
 }

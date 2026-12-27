@@ -9,12 +9,13 @@ const br = s => s ? s.slice(8) + '/' + s.slice(5, 7) : '';
 const hora = t => { const d = new Date(t); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const setHTML = (el, h) => { if (el._h !== h) { el.innerHTML = h; el._h = h; return true; } };
-const ABAS = { conversa: 'Conversa', pendentes: 'Pendentes', projetos: 'Projetos', ideias: 'Ideias', agenda: 'Agenda' };
+const ABAS = { inicio: 'Início', conversa: 'Conversa', pendentes: 'Pendentes', projetos: 'Projetos', ideias: 'Ideias', agenda: 'Agenda' };
 const FASES = ['Andando', 'Pausado', 'Terminado'];
 const KINDS = ['pessoas', 'mensagens', 'itens', 'projetos', 'ideias'];
 
 $('tabs').innerHTML = Object.entries(ABAS).map(([k, t]) => `<a href="#${k}" data-k="${k}">${t}<span></span></a>`).join('');
-let api, eu = null, D = {}, got = {}, offs = [], aba = 'pendentes', proj = null, ref = null, edit = null, pop = null, toastT, beat, vistas = null;
+$('menu').innerHTML = Object.entries(ABAS).slice(1).map(([k, t]) => `<li><a href="#${k}"><strong>${t}</strong><span data-s="${k}"></span></a></li>`).join('');
+let api, eu = null, D = {}, got = {}, offs = [], aba = 'inicio', proj = null, ref = null, edit = null, pop = null, toastT, beat, vistas = null;
 
 /* ---------- pessoas ---------- */
 const zero = () => { D = Object.fromEntries(KINDS.map(k => [k, {}])); got = {}; vistas = null; };
@@ -65,7 +66,7 @@ $('l-reset').addEventListener('click', async () => {
   try { await api.reset(e); } catch (x) { if (x?.code !== 'auth/user-not-found') return lmsg(ERR[x?.code] || 'Não deu pra enviar. Tente de novo.'); }
   lmsg('Se esse e-mail tiver conta, o link pra criar outra senha chega nele.');
 });
-$('sair').addEventListener('click', () => api.logout());
+$('sair').addEventListener('click', () => { location.hash = 'inicio'; api.logout(); });
 
 /* Conta criada não dá acesso: só entra quem tem ficha em "membros", e só o dono cria fichas. */
 let membro = null, acesso = [], nomeNovo = '';
@@ -185,6 +186,21 @@ function render() {
   $('eu').textContent = `Você é ${nome(eu.uid)}`; $('avisar').hidden = !window.Notification || Notification.permission !== 'default';
   for (const k in ABAS) $('v-' + k).hidden = k !== aba;
 
+  if (aba === 'inicio') {
+    const h = iso(new Date()), hr = new Date().getHours(), eunome = D.pessoas[eu.uid]?.nome || membro?.nome || '';
+    $('ini-oi').textContent = (hr < 5 || hr >= 18 ? 'Boa noite' : hr < 12 ? 'Bom dia' : 'Boa tarde') + (eunome ? ', ' + eunome.split(' ')[0] : '');
+    const meus = ab.filter(i => i.quem === eu.uid || i.quem === 'dois'), tarde = meus.filter(i => i.data && i.data < h).length, ult = msgs().pop();
+    const pj = list('projetos').filter(p => p.fase === 'Andando').length, np = list('projetos').length, id = list('ideias'), falta = id.filter(i => !i.bora?.[eu.uid]).length, prox = ab.find(i => i.data >= h);
+    const s = {
+      conversa: [got.mensagens, nv ? (nv === 1 ? '1 mensagem nova' : `${nv} mensagens novas`) : ult ? `${ult.de === eu.uid ? 'Você' : nome(ult.de)}: ${ult.texto}` : 'Nenhuma mensagem ainda', nv],
+      pendentes: [got.itens, meus.length ? `${faltam(meus.length)} com você${tarde ? `, ${tarde} ${tarde === 1 ? 'atrasada' : 'atrasadas'}` : ''}` : 'Nada pendente com você', tarde],
+      projetos: [got.projetos, pj ? `${pj} andando` : np ? 'Nenhum andando agora' : 'Nenhum projeto ainda'],
+      ideias: [got.ideias, falta ? `${falta} esperando seu “Bora”` : id.length ? (id.length === 1 ? '1 ideia guardada' : `${id.length} ideias guardadas`) : 'Nenhuma ideia ainda', falta],
+      agenda: [got.itens, prox ? `${prox.data === h ? 'Hoje' : br(prox.data)}${prox.hora ? ' às ' + prox.hora : ''}: ${prox.titulo}` : 'Nada marcado', prox?.data === h]
+    };
+    for (const el of $('menu').querySelectorAll('[data-s]')) { const [ok, t, forte] = s[el.dataset.s]; el.textContent = ok ? t : ''; el.className = forte ? 'f' : ''; }
+    $('ini-prox').hidden = !meus.length; setHTML($('ini-itens'), meus.slice(0, 3).map(i => linha(i)).join(''));
+  }
   if (aba === 'conversa') {
     let d = ''; const ls = o && D.pessoas[o].lido || 0, ms = msgs(), h = ms.map(m => {
       const k = iso(new Date(m.criado)), sep = k !== d ? `<li class="dia">${k === iso(new Date()) ? 'Hoje' : br(k)}</li>` : ''; d = k; const meu = m.de === eu.uid;
@@ -303,7 +319,7 @@ $('pr-excluir').addEventListener('click', () => excluirProjeto(proj));
 /* ---------- endereço ---------- */
 function rota() {
   const h = location.hash.slice(1); proj = h.startsWith('projeto-') ? h.slice(8) : null; const antes = aba;
-  aba = proj ? 'projetos' : ABAS[h] ? h : 'pendentes'; if (aba === 'conversa' && antes !== aba) { fundo = true; $('chat')._h = null; }
+  aba = proj ? 'projetos' : ABAS[h] ? h : 'inicio'; if (aba === 'conversa' && antes !== aba) { fundo = true; $('chat')._h = null; }
   render(); $('tabs').querySelector('[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   if (antes !== aba && aba !== 'conversa') $('v-' + aba).scrollTop = 0;
 }
