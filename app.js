@@ -71,7 +71,7 @@ $('sair').addEventListener('click', () => api.logout());
 let membro = null, acesso = [], nomeNovo = '';
 function fechar() {
   offs.forEach(f => f()); offs = []; clearInterval(beat); zero(); eu = null; membro = null; setHTML($('pedidos'), '');
-  $('app').hidden = true; $('login').hidden = false; $('login').classList.remove('go'); document.title = 'PontoClique'; $('toast').hidden = true; if ($('dlg').open) $('dlg').close();
+  $('app').hidden = true; $('login').hidden = false; $('login').classList.remove('go'); document.title = 'PontoClique'; $('toast').hidden = true; if ($('dlg').open) $('dlg').close(); if ($('conf').open) $('conf').close();
 }
 function entrou(u) {
   acesso.forEach(f => f()); acesso = []; fechar(); $('fl').hidden = !!u; $('espera').hidden = !u; if (!u) return;
@@ -276,10 +276,29 @@ $('fd').addEventListener('submit', async e => {
 $('dlg').addEventListener('click', e => {
   if (e.target.closest('[data-x]')) $('dlg').close();
   if (!e.target.closest('[data-del]')) return;
-  const { k, id } = edit, n = k === 'projetos' ? list('itens').filter(i => i.projeto === id).length : 0; $('dlg').close();
-  if (n) return toast(`Esse projeto tem ${n} ${n > 1 ? 'tarefas' : 'tarefa'}. Exclua antes, ou mude a fase pra Terminado.`);
+  const { k, id } = edit; $('dlg').close();
+  if (k === 'projetos') return excluirProjeto(id);
   apagar(k, id, { itens: 'Tarefa excluída.', projetos: 'Projeto excluído.', ideias: 'Ideia excluída.' }[k]);
 });
+
+/* ---------- excluir projeto, com as tarefas dele ---------- */
+function excluirProjeto(id) {
+  const p = D.projetos[id]; if (!p) return;
+  const n = list('itens').filter(i => i.projeto === id).length, c = $('conf');
+  $('cf-t').textContent = `Excluir ${p.nome}?`;
+  $('cf-p').textContent = (n ? (n === 1 ? 'A tarefa dele também será excluída' : `As ${n} tarefas dele também serão excluídas`) + ', para vocês dois. ' : 'Ele some para vocês dois. ') + 'Logo depois ainda dá para desfazer.';
+  c.returnValue = ''; c.onclose = async () => {
+    if (c.returnValue !== 'sim' || !D.projetos[id]) return;
+    const dados = D.projetos[id], its = Object.entries(D.itens).filter(([, i]) => i.projeto === id), feitos = [];
+    const voltar = async () => { if (!await go('put', 'projetos', id, dados)) return; for (const [k, i] of feitos) if (!await go('put', 'itens', k, i)) return; };
+    for (const [k, i] of its) { if (!await go('del', 'itens', k)) { for (const [a, b] of feitos) await go('put', 'itens', a, b); return; } feitos.push([k, i]); }
+    if (!await go('del', 'projetos', id)) { for (const [a, b] of feitos) await go('put', 'itens', a, b); return; }
+    if (location.hash === '#projeto-' + id) location.hash = 'projetos';
+    toast(`Projeto ${dados.nome} excluído.`, 'Desfazer', voltar);
+  };
+  c.showModal();
+}
+$('pr-excluir').addEventListener('click', () => excluirProjeto(proj));
 
 /* ---------- endereço ---------- */
 function rota() {
